@@ -1,24 +1,25 @@
-# Performance tracker - 2026-11-24   (reconciled through 2026-11-24)
+# Performance tracker - 2026-11-26   (reconciled through 2026-11-26)
 
 ## ALERTS
-- VINTAGE agri_event: 3 historical row(s) restated (net +1,325 CNY, cause data, commit 8f0b7b9) -- kept as vintages/agri_event/20261124091333_8f0b7b90cc1f.csv; the bridge keeps the as-shipped pins
+- VINTAGE fund_v3: 1 historical row(s) restated (net -1 CNY, cause data, commit 0712a04) -- kept as vintages/fund_v3/20261126091151_0712a0472bd7.csv; the bridge keeps the as-shipped pins
+- VINTAGE stat_arb: 1 historical row(s) restated (net +910 CNY, cause data, commit 9f7e9a7) -- kept as vintages/stat_arb/20261126091151_9f7e9a742805.csv; the bridge keeps the as-shipped pins
 - WEIGHTS 2026-10-09: day's own merge weights not shipped yet -- carried forward from an earlier day.
 - WEIGHTS 2026-10-16: day's own merge weights not shipped yet -- carried forward from an earlier day.
 - WEIGHTS 2026-10-22: day's own merge weights not shipped yet -- carried forward from an earlier day.
-- BT PENDING 2026-11-24: no mature backtest row for stat_arb (nonzero weight) -- day reconciled WITHOUT that sleeve's expected; its live P&L sits in bt_pending_live, not resid, until the rows ship.
+- BT PENDING 2026-11-26: no mature backtest row for stat_arb (nonzero weight) -- day reconciled WITHOUT that sleeve's expected; its live P&L sits in bt_pending_live, not resid, until the rows ship.
 - WEIGHTS CHANGE on 2026-09-01: ks_ext: 0.0->0.25.
 - WEIGHTS CHANGE on 2026-09-02: stat_arb: 1.0->0.0.
 - WEIGHTS CHANGE on 2026-09-03: stat_arb: 0.0->1.0.
 - WEIGHTS CHANGE on 2026-11-02: agri_event: 1.0->0.0.
 - WEIGHTS CHANGE on 2026-11-11: fpe: None->0.1, ks_outright: None->0.5.
+- BT REVISED vs PINS: ks_branch current history differs from pinned as-shipped values on 1 new live-window day(s) (max |diff| 82125 CNY, first 2026-11-23); the bridge keeps the pins.
 - MISSING LIVE DAY 2026-08-28: trading day with a backtest row but no daily_pnl/state file; excluded from the bridge, expected pnl held in the missing-day bucket.
 - SCALE 2026-08-28: no usable run record; previous scale carried forward.
 - SCALE 2026-09-25: no usable run record; previous scale carried forward.
 - SCALE CHANGE on 2026-08-27: now 0.2.
 - SCALE CHANGE on 2026-09-01: now 0.5.
 - SCALE CHANGE on 2026-09-09: now 1.
-- BACKTEST REVISED: agri_event -- 1 mature row(s) changed since last run (net +400 CNY, largest 2026-05-07 -17715 -> -17315; first 2026-05-07, last 2026-05-07). Regeneration upstream; baseline re-set.
-- SLIPPAGE 2026-11-24: 5 unbenchmarked leg(s), -85 CNY exec cost without a shipped decision price.
+- SLIPPAGE 2026-11-26: 2 unbenchmarked leg(s), -15 CNY exec cost without a shipped decision price.
 - RESIDUAL 2026-08-27: -17267 CNY vs trailing median |resid| 2062, offset by neither neighbour (2026-08-26 +3749, 2026-08-31 -17348) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
 - RESIDUAL 2026-08-31: -17348 CNY vs trailing median |resid| 2277, offset by neither neighbour (2026-08-27 -17267, 2026-09-01 -8190) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
 - RESIDUAL 2026-09-01: -8190 CNY vs trailing median |resid| 2492, offset by neither neighbour (2026-08-31 -17348, 2026-09-02 -30063) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
@@ -27,35 +28,32 @@
 - RESIDUAL 2026-09-16: -103509 CNY vs trailing median |resid| 22936, offset by neither neighbour (2026-09-15 -28634, 2026-09-17 +23811) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
 - RESIDUAL 2026-10-26: +29017 CNY vs trailing median |resid| 7638, offset by neither neighbour (2026-10-23 +7825, 2026-10-27 +81673) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
 - RESIDUAL 2026-10-27: +81673 CNY vs trailing median |resid| 9046, offset by neither neighbour (2026-10-26 +29017, 2026-10-28 +2573) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
-- KS CROSS-CHECK: shipped ks_branch series differs from inbox summary on 1 date(s), max |diff| 28635 CNY (first: 2026-11-23).
 
-## Latest reconciled day (2026-11-24, forward regime, PROVISIONAL: marked at the 16:00 close, re-marked to settlement after the next capture)
-live gross +71,145 | expected (1 x bt +50,167) = +50,167 | gap +20,978
-  exec_cost -9,450 (slip -9,365, unbench -85) | marking -18,500 | bookdiff -150 (carry +0, new -150) | intraday +0 | offbook +0 (0 contract(s)) | residual +48,548 (live re-marked to first decision, vs the previous backtest row)
-  PARTIAL: no backtest row yet for stat_arb -- expected excludes it; its live P&L -18,370 is held out of resid
-  fees +878 | broker residual +0 -> live net +70,267
+## Latest reconciled day (2026-11-26, forward regime, PROVISIONAL: marked at the 16:00 close, re-marked to settlement after the next capture)
+live gross -60,550 | expected (1 x bt -90,252) = -90,252 | gap +29,702
+  exec_cost +9,120 (slip +9,135, unbench -15) | marking +63,575 | bookdiff +370 (carry +0, new +370) | intraday +90 | offbook +0 (0 contract(s)) | residual -26,063 (live re-marked to first decision, vs the previous backtest row)
+  PARTIAL: no backtest row yet for stat_arb -- expected excludes it; its live P&L +850 is held out of resid
+  fees +1,142 | broker residual +0 -> live net -61,692
 
-## Cumulative bridge (live since 2026-08-18, 64 reconciled days, 1 with a sleeve's backtest pending)
+## Cumulative bridge (live since 2026-08-18, 66 reconciled days, 1 with a sleeve's backtest pending)
 | expected | -exec | +marking | +bookdiff | +intraday | +offbook | +bt pending | +resid | = live gross | -fees | +broker_resid | = live net |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| +1,027,298 | -79,902 | -23,375 | +89,897 | -6,568 | -50 | -18,370 | +39,771 | +1,028,700 | -66,563 | +11,201 | +973,338 |
+| +886,701 | -79,848 | +29,400 | +90,107 | -4,008 | -50 | +850 | -47,383 | +875,770 | -69,043 | +11,222 | +817,949 |
 missing live days excluded: 2026-08-28 (expected +4,849 held in bucket)
 
 ## Stats (daily CNY pnl)
 | window | days | total | sharpe | mdd | hit |
 |---|---|---|---|---|---|
-| live net live-to-date | 64 | +973,338 | 4.22 | -330,281 | 59% |
-| live net last-20d | 20 | +443,318 | 5.79 | -230,008 | 60% | (small sample)
-| live net 2026-YTD | 64 | +973,338 | 4.22 | -330,281 | 59% |
-| bt scaled live-to-date | 64 | +1,027,298 | 3.95 | -381,526 | 67% |
-| bt scaled last-20d | 20 | +512,991 | 5.30 | -246,994 | 65% | (small sample)
-| bt scaled 2026-YTD | 64 | +1,027,298 | 3.95 | -381,526 | 67% |
+| live net live-to-date | 66 | +817,949 | 3.37 | -330,281 | 58% |
+| live net last-20d | 20 | +473,974 | 6.97 | -146,509 | 60% | (small sample)
+| live net 2026-YTD | 66 | +817,949 | 3.37 | -330,281 | 58% |
+| bt scaled live-to-date | 66 | +886,701 | 3.28 | -381,526 | 65% |
+| bt scaled last-20d | 20 | +570,364 | 6.88 | -127,026 | 65% | (small sample)
+| bt scaled 2026-YTD | 66 | +886,701 | 3.28 | -381,526 | 65% |
 
 ## Slippage (+ = cost; bps vs benchmarked notional)
 | day | lots | notional M | slip total | drift | exec | bps | unbench legs | unbench CNY |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-11 | 445 | 37.7 | -5,640 | -6,922 | +1,282 | -1.52 | 3 | +50 |
-| 2026-11-12 | 508 | 31.3 | +3,550 | +2,372 | +1,178 | +1.15 | 2 | -100 |
 | 2026-11-13 | 504 | 35.5 | +2,085 | -325 | +2,410 | +0.62 | 5 | +228 |
 | 2026-11-16 | 540 | 42.9 | +14,910 | +13,128 | +1,782 | +3.92 | 8 | +28 |
 | 2026-11-17 | 436 | 22.5 | -3,665 | -7,090 | +3,425 | -1.67 | 4 | -48 |
@@ -64,52 +62,52 @@ missing live days excluded: 2026-08-28 (expected +4,849 held in bucket)
 | 2026-11-20 | 485 | 23.4 | +18,405 | +17,610 | +795 | +7.95 | 2 | -25 |
 | 2026-11-23 | 297 | 17.1 | -4,770 | -4,665 | -105 | -2.83 | 3 | +48 |
 | 2026-11-24 | 287 | 23.9 | -9,365 | -9,605 | +240 | -4.23 | 5 | -85 |
-| live window (64d) | 25152 | 1545.5 | +62,170 | -12,620 | +74,790 | +0.43 | 290 | +17,732 |
+| 2026-11-25 | 622 | 26.9 | -9,420 | -8,445 | -975 | -4.21 | 4 | +245 |
+| 2026-11-26 | 581 | 24.8 | +9,135 | +5,552 | +3,582 | +3.70 | 2 | -15 |
+| live window (66d) | 26355 | 1597.2 | +61,885 | -15,512 | +77,398 | +0.42 | 296 | +17,962 |
 exec-only bps over the window: +0.52; benchmark coverage 93% of traded notional
 
 | product | days | lots | notional M | drift | exec (incl. unbench) | all-in | bps |
 |---|---|---|---|---|---|---|---|
+| IH | 44 | 175 | 144.9 | -31,200 | +5,460 | -25,740 | -1.78 |
 | IF | 26 | 87 | 110.5 | -28,680 | +3,240 | -25,440 | -2.30 |
-| pg | 33 | 62 | 8.2 | +23,420 | +180 | +23,600 | +28.85 |
-| IH | 42 | 172 | 142.5 | -28,050 | +5,490 | -22,560 | -1.58 |
-| al | 51 | 757 | 87.6 | +16,412 | +3,238 | +19,650 | +2.24 |
-| rb | 53 | 2056 | 62.9 | +14,635 | +2,250 | +16,885 | +2.69 |
-| CY | 47 | 350 | 38.3 | +9,288 | +6,038 | +15,325 | +4.00 |
+| hc | 58 | 2343 | 76.1 | -27,670 | +5,840 | -21,830 | -2.87 |
+| CY | 49 | 373 | 40.7 | +14,100 | +7,025 | +21,125 | +5.19 |
+| pg | 34 | 65 | 8.5 | +20,750 | +290 | +21,040 | +24.74 |
+| al | 53 | 766 | 88.5 | +16,475 | +3,400 | +19,875 | +2.25 |
+| rb | 55 | 2131 | 65.2 | +14,370 | +1,995 | +16,365 | +2.51 |
 | zn | 48 | 517 | 66.7 | -16,525 | +1,362 | -15,162 | -2.27 |
-| bu | 56 | 631 | 29.6 | -14,820 | +1,485 | -13,335 | -4.51 |
-| hc | 56 | 2082 | 67.8 | -18,140 | +5,760 | -12,380 | -1.83 |
-| SA | 60 | 1020 | 20.4 | +8,070 | +3,830 | +11,900 | +5.83 |
-| y | 54 | 386 | 34.0 | +9,345 | +2,495 | +11,840 | +3.49 |
-| SF | 57 | 595 | 17.7 | +8,710 | +1,005 | +9,715 | +5.48 |
-| pb | 52 | 1161 | 92.8 | +3,812 | +5,062 | +8,875 | +0.96 |
-| FG | 63 | 1242 | 22.4 | +1,240 | +6,900 | +8,140 | +3.63 |
-| a | 59 | 689 | 36.2 | +3,670 | +3,465 | +7,135 | +1.97 |
-| other (39) | - | 13345 | 708.0 | -5,008 | +40,722 | +35,715 | +0.50 |
-| all products | - | 25152 | 1545.5 | -12,620 | +92,522 | +79,902 | +0.52 |
+| y | 56 | 397 | 34.9 | +10,310 | +2,430 | +12,740 | +3.65 |
+| bu | 58 | 641 | 30.0 | -13,760 | +1,515 | -12,245 | -4.08 |
+| SA | 62 | 1060 | 21.2 | +7,890 | +4,190 | +12,080 | +5.71 |
+| pb | 54 | 1178 | 94.1 | +4,725 | +5,375 | +10,100 | +1.07 |
+| pp | 61 | 429 | 18.9 | +8,658 | +652 | +9,310 | +4.94 |
+| SF | 59 | 644 | 19.2 | +7,615 | +1,210 | +8,825 | +4.60 |
+| cs | 64 | 1245 | 31.1 | +1,890 | +5,205 | +7,095 | +2.28 |
+| other (39) | - | 14304 | 746.8 | -4,460 | +46,170 | +41,710 | +0.56 |
+| all products | - | 26355 | 1597.2 | -15,512 | +95,360 | +79,848 | +0.50 |
 ranked by |all-in| over the live window (all-in = drift + exec = the bridge's exec_cost by product); product bps are vs traded notional
 
 ## Per strategy
 | strategy | live? | bt 2026 pnl (full) | bt scaled+weighted (live window) | live attributed | note |
 |---|---|---|---|---|---|
-| Calendar main pool (branch) | yes | +1,279,260 | +198,356 | +243,879 | forward w=0.8 |
-| Fundamental factor | yes | +1,020,316 | +773,686 | +734,785 | forward w=2 |
-| Cross-product pairs | yes | +101,000 | +65,401 | +25,248 | forward w=1.5 |
-| Calendar extended pool | yes | +694,200 | +64,316 | +118,702 | forward w=0.25 |
-| Chemical fundamental | yes | +487,355 | +10,113 | -45,732 | forward w=1.5 |
-| Agriculture event-driven | no | -30,830 | -111,243 | -152,798 | forward w=0 (parked) |
-| Factor-neutral stat arb | yes | +318,155 | +12,028 | +22,934 | forward w=1 |
-| Fund pipeline ensemble | yes | +2,375,001 | +20,821 | +24,447 | forward w=0.1 |
-| Outright trend + basis | yes | +503,070 | -6,180 | -5,922 | forward w=0.5 |
+| Calendar main pool (branch) | yes | +1,264,550 | +186,588 | +221,719 | forward w=0.8 |
+| Fundamental factor | yes | +994,269 | +721,807 | +639,885 | forward w=2 |
+| Cross-product pairs | yes | +85,300 | +41,851 | +11,193 | forward w=1.5 |
+| Calendar extended pool | yes | +602,710 | +41,443 | +108,312 | forward w=0.25 |
+| Chemical fundamental | yes | +505,390 | +37,166 | -29,772 | forward w=1.5 |
+| Agriculture event-driven | no | -1,055 | -111,243 | -152,798 | forward w=0 (parked) |
+| Factor-neutral stat arb | yes | +308,956 | +2,829 | +29,198 | forward w=1 |
+| Fund pipeline ensemble | yes | +1,824,971 | -35,327 | -509 | forward w=0.1 |
+| Outright trend + basis | yes | +518,605 | +1,588 | +9,445 | forward w=0.5 |
 | shared bucket | - | - | - | +3,575 | legacy days only: a contract both per-source books held |
-| neither bucket (no target) | - | - | - | +3,050 | named by no book that day or the day before |
-| trading bucket | - | - | - | +56,532 | forward days: live P&L minus the strategies' holdings (fills vs settlement on rebalances, lot rounding, scale changes) |
+| neither bucket (no target) | - | - | - | +3,240 | named by no book that day or the day before |
+| trading bucket | - | - | - | +32,281 | forward days: live P&L minus the strategies' holdings (fills vs settlement on rebalances, lot rounding, scale changes) |
 forward days: each strategy is its own previous-day weighted book x scale x the settlement-to-settlement move (holdings); legacy days remain exclusive-holder. The gap tables (attributed - expected) therefore exclude execution, which sits in trading.
 
 ## Live P&L by strategy, last 10 reconciled days (attributed gross CNY)
 | day | ks_branch | fund_v3 | china_pairs | ks_ext | chem_fund | agri_event | stat_arb | fpe | ks_outright | shared | neither | trading | total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-11 | -48 | +81,680 | +7,920 | -1,788 | -14,685 | +0 | +7,710 | +0 | +0 | +0 | +0 | +7,396 | +88,185 |
-| 2026-11-12 | +57,280 | +15,540 | -5,798 | -3,425 | +975 | +0 | -5,505 | +30,757 | +8,365 | +0 | +255 | -1,640 | +96,805 |
 | 2026-11-13 | +25,720 | +17,270 | +1,598 | -6,845 | -652 | +0 | +5,150 | +20,356 | +14,980 | +0 | +0 | +12,519 | +90,095 |
 | 2026-11-16 | +42,372 | +44,060 | -4,905 | +3,780 | +9,698 | +0 | -9,495 | +21,178 | +3,188 | +0 | +0 | -7,000 | +102,875 |
 | 2026-11-17 | +40,840 | +8,880 | -6,218 | -1,909 | -3,375 | +0 | -13,180 | +12,305 | -15,038 | +0 | +0 | +3,059 | +25,365 |
@@ -117,15 +115,15 @@ forward days: each strategy is its own previous-day weighted book x scale x the 
 | 2026-11-19 | +1,716 | +131,140 | +22,200 | +7,641 | -17,880 | +0 | -5,440 | -58,952 | -6,205 | +0 | +0 | +14,230 | +88,450 |
 | 2026-11-20 | +10,400 | -24,460 | +11,348 | +35,759 | +1,958 | +0 | +4,215 | -37,628 | +3,755 | +0 | +0 | -4,381 | +965 |
 | 2026-11-23 | +6,956 | +40,930 | -5,108 | -9,127 | -382 | +0 | +1,350 | +27,163 | +175 | +0 | +465 | -2,227 | +60,195 |
-| 2026-11-24 | +59,488 | +38,400 | -4,898 | +19,297 | +608 | +0 | -18,370 | -5,692 | -9,720 | +0 | +0 | -7,968 | +71,145 |
-| sum | +202,472 | +397,330 | +24,622 | +49,562 | -26,722 | +0 | -29,555 | +24,447 | -5,922 | +0 | +720 | +28,016 | +664,970 |
+| 2026-11-24 | +39,456 | +47,220 | +4,252 | +17,995 | +810 | +0 | -11,925 | +2,664 | -10,398 | +0 | +0 | -27,820 | +62,255 |
+| 2026-11-25 | -20,452 | -1,140 | -15,930 | -6,976 | -5,145 | +0 | -1,030 | -26,584 | +868 | +0 | +190 | -7,290 | -83,490 |
+| 2026-11-26 | +18,324 | -102,580 | -7,275 | -2,111 | +20,902 | +0 | +850 | -6,728 | +15,177 | +0 | +0 | +2,890 | -60,550 |
+| sum | +123,080 | +205,210 | +8,445 | +44,385 | +2,948 | +0 | -25,495 | -31,266 | +1,080 | +0 | +655 | -1,991 | +327,050 |
 forward days: previous-day weighted book x scale x settlement move per strategy, the rest in trading; total foots to live gross. Live-window sums: 'Per strategy' above; full series: data/per_strategy_daily.csv (attributed)
 
 ## Per strategy gap by day, last 10 reconciled days (live attributed - expected, CNY)
 | day | ks_branch | fund_v3 | china_pairs | ks_ext | chem_fund | agri_event | stat_arb | fpe | ks_outright | total |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-11 | +13,352 | -41,720 | +892 | -9,048 | -22,582 | +0 | -5,842 | +0 | +0 | -64,948 |
-| 2026-11-12 | +26,396 | +1,299 | +390 | -855 | +18,465 | +0 | +840 | +17,117 | +5,348 | +69,000 |
 | 2026-11-13 | -40,452 | +8,720 | +2,962 | -7,659 | -14,955 | +0 | +4,729 | -14,154 | -4,085 | -64,893 |
 | 2026-11-16 | +32,344 | -15,894 | -248 | +2,479 | +13,995 | +0 | -12,710 | +440 | +1,990 | +22,396 |
 | 2026-11-17 | -26,696 | -22,456 | -5,460 | -224 | +4,868 | +0 | +8,546 | -7,176 | -252 | -48,850 |
@@ -133,97 +131,100 @@ forward days: previous-day weighted book x scale x settlement move per strategy,
 | 2026-11-19 | +11,768 | -56,964 | -1,770 | -1,804 | +13,560 | +0 | +10,834 | -837 | -7,542 | -32,755 |
 | 2026-11-20 | +8,180 | +5,493 | -5,160 | +22,800 | -4,792 | +0 | -7,820 | +25,556 | +4,528 | +48,784 |
 | 2026-11-23 | -32,832 | +30,029 | +3,195 | -51,547 | -6,188 | +0 | +2,566 | -4,402 | -310 | -59,488 |
-| 2026-11-24 | +39,388 | +360 | -13,252 | +37,555 | +1,582 | +0 | - | -13,806 | -4,510 | +47,317 |
-| sum | +29,584 | -60,769 | -10,178 | -4,421 | -7,298 | +0 | +2,018 | +3,626 | +258 | -47,180 |
+| 2026-11-24 | +19,356 | +10,510 | -4,102 | +36,252 | +1,785 | +0 | +244 | -5,380 | -5,188 | +53,478 |
+| 2026-11-25 | -15,756 | +9,160 | -818 | -19,458 | -15,165 | +0 | -4,000 | +7,533 | -1,112 | -39,616 |
+| 2026-11-26 | +25,396 | -62,331 | +1,162 | +33,243 | +3,870 | +0 | - | +15,232 | +9,390 | +25,962 |
+| sum | -20,556 | -63,369 | -1,965 | +17,964 | -14,272 | +0 | +3,264 | +17,700 | +2,510 | -58,725 |
 full series: data/per_strategy_daily.csv (day, strategy, expected, attributed, gap); a strategy's daily total foots to expected - live_gross once the shared, neither and trading buckets are added. '-' = that sleeve's backtest row has not shipped yet (BT PENDING).
 
 ## Live P&L by product, last 10 reconciled days (gross CNY, worst first)
-| product | 11-11 | 11-12 | 11-13 | 11-16 | 11-17 | 11-18 | 11-19 | 11-20 | 11-23 | 11-24 | 10d sum | live window |
+| product | 11-13 | 11-16 | 11-17 | 11-18 | 11-19 | 11-20 | 11-23 | 11-24 | 11-25 | 11-26 | 10d sum | live window |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| a | +3,830 | +140 | -5,620 | -23,390 | -8,070 | -1,250 | +3,870 | -8,990 | -290 | +730 | -39,040 | -33,600 |
-| pp | -560 | +9,640 | +13,050 | -85 | -12,865 | -10,520 | -22,405 | +7,430 | -15,085 | -5,645 | -37,045 | -140,520 |
-| fu | -2,080 | +2,360 | +5,420 | +5,710 | -21,360 | -70 | -5,340 | -7,860 | -4,630 | -3,370 | -31,220 | +26,930 |
-| eb | +745 | +2,810 | +5,685 | +2,310 | -12,620 | -8,020 | -5,980 | -2,370 | -8,030 | -3,980 | -29,450 | -11,210 |
-| y | +8,330 | +4,870 | +2,490 | +1,830 | -16,100 | -9,510 | -8,910 | -2,840 | -20 | +3,160 | -16,700 | -139,950 |
-| sp | -5,860 | +2,020 | +760 | +5,880 | -5,400 | +60 | +9,920 | +1,520 | -1,940 | -18,640 | -11,680 | +21,680 |
-| eg | -1,800 | -3,920 | -3,870 | +370 | -660 | +2,880 | -800 | +190 | +520 | -2,620 | -9,710 | +43,400 |
-| c | -5,180 | -2,210 | -4,200 | +1,030 | +1,790 | +1,170 | +1,830 | -250 | -4,380 | +2,620 | -7,780 | -34,410 |
-| m | -7,690 | +6,060 | -3,220 | +670 | +8,660 | -1,500 | -4,230 | -1,470 | -3,200 | -320 | -6,240 | +3,630 |
-| SF | -670 | +1,720 | -6,230 | -3,820 | +8,830 | +420 | +3,090 | -5,260 | +3,590 | -7,160 | -5,490 | +22,990 |
-| jm | +0 | +0 | +0 | +0 | -2,520 | +30,450 | +10,560 | -24,420 | +2,310 | -20,790 | -4,410 | -4,410 |
-| RM | -1,990 | -110 | -960 | +790 | +1,700 | -740 | +10 | +520 | -700 | -2,790 | -4,270 | +14,870 |
-| TA | +140 | +930 | +2,300 | +180 | -3,060 | -2,350 | +1,840 | -5,570 | +1,220 | +640 | -3,730 | -78,350 |
-| lh | -880 | -240 | -2,480 | +80 | +4,160 | +2,240 | +560 | -480 | -4,800 | -1,760 | -3,600 | +20,400 |
-| OI | -7,840 | +2,180 | +3,960 | -470 | -9,660 | +2,370 | -3,540 | +1,000 | -1,840 | +10,370 | -3,470 | -21,930 |
-| other (29) | +38,710 | +2,445 | +23,885 | -14,425 | -26,315 | +25,390 | +64,190 | +28,235 | +23,340 | +39,825 | +205,280 | +429,410 |
-| IH | -720 | -60 | +1,080 | +960 | -3,120 | +5,040 | +3,780 | +25,140 | -6,960 | +5,940 | +31,080 | +106,980 |
-| SR | +4,590 | +1,600 | +340 | +2,170 | -5,280 | +28,720 | -10,760 | -8,520 | -2,120 | +27,800 | +38,540 | +112,120 |
-| pb | +3,600 | +2,600 | -1,125 | -4,000 | +2,450 | +3,250 | +3,675 | +10,450 | +12,300 | +10,425 | +43,625 | +79,950 |
-| ni | +5,880 | -4,020 | -830 | +10,800 | +5,010 | -22,400 | +26,870 | +18,860 | +1,960 | +2,630 | +44,760 | +13,790 |
-| pg | -260 | +400 | +140 | -3,080 | +13,420 | +2,440 | +13,360 | +4,200 | +19,440 | -3,460 | +46,600 | +5,860 |
-| i | +5,100 | +8,750 | +7,350 | +40,900 | +34,300 | +2,700 | -9,050 | -23,450 | +15,200 | -19,550 | +62,250 | +48,050 |
-| cu | +8,600 | +1,150 | +5,900 | +23,800 | +2,300 | +18,200 | +21,600 | -7,700 | -9,700 | +7,800 | +71,950 | +70,700 |
-| hc | +1,710 | +9,190 | -1,820 | +11,350 | +47,900 | +12,830 | -6,590 | -5,010 | -6,030 | +10,100 | +73,630 | -60,810 |
-| cs | +22,430 | +8,100 | +9,940 | +5,590 | +7,700 | +1,990 | +5,300 | +5,310 | +14,940 | +9,340 | +90,640 | +195,480 |
-| al | +20,050 | +40,400 | +38,150 | +37,725 | +14,175 | -42,900 | -4,400 | +2,300 | +35,100 | +29,850 | +170,450 | +337,650 |
-| all products | +88,185 | +96,805 | +90,095 | +102,875 | +25,365 | +40,890 | +88,450 | +965 | +60,195 | +71,145 | +664,970 | +1,028,700 |
+| jm | +0 | +0 | -2,520 | +30,450 | +10,560 | -24,420 | +2,310 | -11,550 | -30,690 | -39,210 | -65,070 | -65,070 |
+| sn | +5,590 | +8,270 | +10,890 | -5,320 | -3,760 | -19,540 | -2,420 | +14,420 | -29,500 | -27,110 | -48,480 | -14,510 |
+| v | -12,920 | -6,025 | +15,170 | +11,315 | +19,040 | +2,630 | +6,500 | +2,200 | -45,185 | -34,310 | -41,585 | -11,865 |
+| pp | +13,050 | -85 | -12,865 | -10,520 | -22,405 | +7,430 | -15,085 | -9,665 | +7,280 | +3,635 | -39,230 | -133,625 |
+| a | -5,620 | -23,390 | -8,070 | -1,250 | +3,870 | -8,990 | -290 | +1,370 | +490 | +6,850 | -35,030 | -25,620 |
+| zn | +1,025 | +4,550 | +6,050 | +2,550 | +7,550 | -2,450 | -11,625 | +25,925 | -59,725 | -7,125 | -33,275 | +3,175 |
+| y | +2,490 | +1,830 | -16,100 | -9,510 | -8,910 | -2,840 | -20 | +520 | +3,940 | -1,200 | -29,800 | -139,850 |
+| eb | +5,685 | +2,310 | -12,620 | -8,020 | -5,980 | -2,370 | -8,030 | -5,800 | +4,925 | +2,450 | -27,450 | -5,655 |
+| SF | -6,230 | -3,820 | +8,830 | +420 | +3,090 | -5,260 | +3,590 | -5,840 | -2,940 | -10,350 | -18,510 | +11,020 |
+| IF | +3,480 | -2,520 | +1,920 | +2,640 | +2,400 | +6,240 | -5,280 | -5,280 | -21,000 | +2,040 | -15,360 | -80,100 |
+| fu | +5,420 | +5,710 | -21,360 | -70 | -5,340 | -7,860 | -4,630 | -3,230 | +330 | +16,370 | -14,660 | +43,770 |
+| TA | +2,300 | +180 | -3,060 | -2,350 | +1,840 | -5,570 | +1,220 | +5,520 | -6,810 | -6,630 | -13,360 | -86,910 |
+| sp | +760 | +5,880 | -5,400 | +60 | +9,920 | +1,520 | -1,940 | -5,940 | -16,160 | +1,640 | -9,660 | +19,860 |
+| ss | -2,900 | +550 | +450 | -4,475 | +400 | -375 | -1,600 | -275 | -1,275 | +625 | -8,875 | +8,900 |
+| PF | +530 | -100 | +770 | +6,820 | +9,510 | -5,080 | -440 | +6,620 | -8,370 | -17,280 | -7,020 | +74,950 |
+| other (29) | +17,185 | -20,330 | -57,875 | +33,230 | +33,255 | +30,020 | +35,955 | +18,180 | +1,985 | +29,325 | +120,930 | +328,855 |
+| IH | +1,080 | +960 | -3,120 | +5,040 | +3,780 | +25,140 | -6,960 | +6,660 | -1,920 | +1,860 | +32,520 | +107,640 |
+| i | +7,350 | +40,900 | +34,300 | +2,700 | -9,050 | -23,450 | +15,200 | -19,350 | +12,400 | -21,500 | +39,500 | +39,150 |
+| pg | +140 | -3,080 | +13,420 | +2,440 | +13,360 | +4,200 | +19,440 | -1,140 | +2,800 | -9,640 | +41,940 | +1,340 |
+| ni | -830 | +10,800 | +5,010 | -22,400 | +26,870 | +18,860 | +1,960 | +1,150 | +16,160 | -15,510 | +42,070 | +12,960 |
+| SR | +340 | +2,170 | -5,280 | +28,720 | -10,760 | -8,520 | -2,120 | +18,210 | +13,930 | +20,750 | +57,440 | +137,210 |
+| cs | +9,940 | +5,590 | +7,700 | +1,990 | +5,300 | +5,310 | +14,940 | +5,410 | +4,420 | -810 | +59,790 | +195,160 |
+| cu | +5,900 | +23,800 | +2,300 | +18,200 | +21,600 | -7,700 | -9,700 | +3,550 | +15,200 | -6,100 | +67,050 | +75,550 |
+| j | +0 | -350 | +4,750 | -11,700 | -6,700 | +26,750 | +150 | +6,650 | +23,400 | +37,500 | +80,450 | +82,600 |
+| al | +38,150 | +37,725 | +14,175 | -42,900 | -4,400 | +2,300 | +35,100 | +2,500 | +27,525 | -14,850 | +95,325 | +322,975 |
+| hc | -1,820 | +11,350 | +47,900 | +12,830 | -6,590 | -5,010 | -6,030 | +11,440 | +5,300 | +28,030 | +97,400 | -26,140 |
+| all products | +90,095 | +102,875 | +25,365 | +40,890 | +88,450 | +965 | +60,195 | +62,255 | -83,490 | -60,550 | +327,050 | +875,770 |
 executor total_pnl (holding + trading, settlement-to-settlement once the next capture lands, before fees) summed by product root; 'all products' foots to live gross. Full series: data/product_daily.csv
 
 ## Worst (strategy, product) cells, last 10 reconciled days (attributed gross CNY)
-| strategy | product | 11-11 | 11-12 | 11-13 | 11-16 | 11-17 | 11-18 | 11-19 | 11-20 | 11-23 | 11-24 | sum |
+| strategy | product | 11-13 | 11-16 | 11-17 | 11-18 | 11-19 | 11-20 | 11-23 | 11-24 | 11-25 | 11-26 | sum |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| china_pairs | rb | +6,120 | -9,600 | +2,400 | -13,200 | -52,800 | -13,650 | +20,475 | +15,540 | +8,925 | -17,850 | -53,640 |
-| china_pairs | pp | -742 | +7,155 | +8,032 | +270 | -15,060 | -5,460 | -13,860 | +4,620 | -10,920 | -6,720 | -32,685 |
-| ks_branch | cu | +0 | +0 | +3,120 | +3,720 | +4,440 | -6,120 | -6,840 | -3,320 | -24,320 | -1,160 | -30,480 |
-| stat_arb | l | -850 | +630 | +2,250 | +480 | -7,110 | -2,910 | -13,455 | +4,095 | -5,135 | -7,050 | -29,055 |
-| fpe | sn | +0 | +858 | +99 | -2,500 | +1,782 | -7,820 | -11,308 | -11,550 | -1,076 | +4,338 | -27,177 |
-| china_pairs | y | +6,600 | +5,280 | +720 | +1,155 | -13,545 | -10,440 | -9,180 | -2,355 | -615 | +1,140 | -21,240 |
-| fund_v3 | c | -4,980 | -1,260 | -3,020 | +120 | -1,280 | +920 | -280 | -2,200 | -6,460 | -120 | -18,560 |
-| fund_v3 | eb | +1,020 | +3,810 | +6,390 | +3,080 | -8,970 | -6,780 | -3,910 | -2,160 | -6,560 | -3,250 | -17,330 |
-| fund_v3 | p | +6,920 | +4,960 | +1,760 | +3,440 | -9,940 | -10,040 | -9,240 | -840 | -7,160 | +3,480 | -16,660 |
-| stat_arb | fu | +530 | -1,120 | -750 | +1,160 | -5,790 | -230 | -2,160 | -2,820 | -2,060 | -2,220 | -15,460 |
-| ks_branch | a | +3,016 | -1,512 | -2,392 | -7,472 | -1,920 | -352 | +224 | -896 | -480 | -48 | -11,832 |
-| stat_arb | a | +800 | +540 | -1,380 | -7,320 | -3,050 | -300 | +1,380 | -2,200 | +0 | -40 | -11,570 |
-| stat_arb | ss | -2,550 | -600 | +400 | -525 | -125 | +4,875 | -6,625 | -3,125 | -2,250 | -500 | -11,025 |
-| fund_v3 | OI | -3,280 | -3,260 | +1,840 | +180 | -4,800 | -120 | +0 | -560 | +280 | -1,020 | -10,740 |
-| fpe | cu | +0 | +1,260 | +1,050 | +9,595 | -1,235 | +14,630 | -20,700 | -9,900 | -5,250 | +40 | -10,510 |
+| china_pairs | rb | +2,400 | -13,200 | -52,800 | -13,650 | +20,475 | +15,540 | +8,925 | -11,025 | -16,800 | -18,630 | -78,765 |
+| fpe | jm | +0 | +0 | +0 | +29,928 | +10,944 | -23,976 | +2,205 | -11,235 | -29,574 | -38,796 | -60,504 |
+| fpe | sn | +99 | -2,500 | +1,782 | -7,820 | -11,308 | -11,550 | -1,076 | +8,076 | -16,380 | -12,080 | -52,757 |
+| ks_branch | cu | +3,120 | +3,720 | +4,440 | -6,120 | -6,840 | -3,320 | -24,320 | +6,720 | -21,960 | -5,640 | -50,200 |
+| china_pairs | pp | +8,032 | +270 | -15,060 | -5,460 | -13,860 | +4,620 | -10,920 | -9,000 | +5,340 | +0 | -36,038 |
+| china_pairs | y | +720 | +1,155 | -13,545 | -10,440 | -9,180 | -2,355 | -615 | +480 | +735 | -300 | -33,345 |
+| fund_v3 | p | +1,760 | +3,440 | -9,940 | -10,040 | -9,240 | -840 | -7,160 | -1,760 | +7,400 | -2,000 | -28,380 |
+| fund_v3 | zn | +0 | +5,850 | -100 | +0 | +12,700 | -1,150 | -8,500 | +21,000 | -54,250 | +750 | -23,700 |
+| fpe | cu | +1,050 | +9,595 | -1,235 | +14,630 | -20,700 | -9,900 | -5,250 | +3,020 | -12,420 | -1,380 | -22,590 |
+| fund_v3 | SF | -6,260 | -7,460 | +10,020 | +340 | +3,740 | -5,840 | +5,180 | -7,100 | -3,360 | -10,580 | -21,320 |
+| fund_v3 | v | -6,680 | -2,000 | +2,820 | +4,270 | +7,990 | +1,120 | +3,150 | +1,010 | -20,580 | -9,620 | -18,520 |
+| trading | IF | +5,175 | +210 | +120 | +165 | +300 | +780 | -660 | -8,220 | -16,920 | +750 | -18,300 |
+| fund_v3 | eb | +6,390 | +3,080 | -8,970 | -6,780 | -3,910 | -2,160 | -6,560 | -4,870 | +4,000 | +2,010 | -17,770 |
+| stat_arb | p | +1,890 | +340 | -4,350 | -1,740 | -9,840 | -1,920 | -6,280 | -2,150 | +6,500 | -140 | -17,690 |
+| ks_branch | sn | -624 | +3,840 | +8,592 | -4,256 | +5,216 | -5,216 | -4,272 | +2,176 | -10,496 | -12,024 | -17,064 |
 same holdings split as 'Live P&L by strategy'; summing a strategy's products reproduces its row there (trading / neither included as their own strategy). Full series: data/strategy_product_daily.csv
 
 ## Paper strategies (weight 0 in the forward book: tracked, not traded)
 | strategy | weight 0 since | bt since (full) | bt last 20d | drawdown now | worst before pause | 60d Sharpe | paper-live since (full) | paper days | book coverage |
 |---|---|---|---|---|---|---|---|---|---|
-| agri_event | 2026-11-02 | -74,495 | -88,620 | -216,825 | -148,545 | -3.50 | -68,210 | 16 | 100% |
+| agri_event | 2026-11-02 | -43,395 | -37,230 | -186,650 | -149,470 | -2.42 | -48,415 | 18 | 100% |
 paper-live = the strategy's own pinned full-size book of D-1 x the settlement-to-settlement move of D, priced like the live attribution, on contracts the day's state capture marks (coverage). Re-entry: owner's call, at an attended morning merge; reweighting is Execution/weights_forward.json + weights_changelog.csv.
 
 ## Backtest vintages (full series kept on every restatement)
 expected on the CURRENT series minus expected on the as-shipped pins, live window, weighted CNY (the bridge uses the pins):
 | strategy | restated |
 |---|---|
-| ks_branch | +65,633 |
-| fund_v3 | -42,249 |
+| ks_branch | +88,541 |
+| fund_v3 | -42,464 |
 | china_pairs | -24,878 |
 | ks_ext | +6,911 |
 | chem_fund | -6,668 |
-| agri_event | +10,650 |
+| agri_event | +9,725 |
 | stat_arb | +12,379 |
-| all | +21,778 |
+| fpe | +1,145 |
+| all | +44,691 |
 | strategy | vintages | latest | cause | commit | rows restated | net change (full size) |
 |---|---|---|---|---|---|---|
 | ks_branch | 2 | 20261102090932_cbbdd7664522.csv | unknown | cbbdd76 | 165 | +341,255 |
 | ks_ext | 2 | 20261102090932_1a03a09367cb.csv | unknown | 1a03a09 | 91 | +31,590 |
 | china_pairs | 2 | 20261102090932_51a17747e0e0.csv | unknown | 51a1774 | 44 | -46,815 |
 | ks_outright | 1 | 20261111091151_49ac2cfb3881.csv | first | 49ac2cf | 0 | +0 |
-| fpe | 1 | 20261111091151_01eab32dfcbf.csv | first | 01eab32 | 0 | +0 |
-| stat_arb | 4 | 20261116091117_9f7e9a742805.csv | data | 9f7e9a7 | 3 | -3,932 |
 | chem_fund | 4 | 20261117091502_f7a9729c0604.csv | code | f7a9729 | 1 | +170 |
-| fund_v3 | 7 | 20261118090511_0712a0472bd7.csv | data | 0712a04 | 1 | +1,950 |
-| agri_event | 17 | 20261124091333_8f0b7b90cc1f.csv | data | 8f0b7b9 | 3 | +1,325 |
+| agri_event | 18 | 20261125091202_8f0b7b90cc1f.csv | data | 8f0b7b9 | 3 | -1,325 |
+| fpe | 2 | 20261125091202_01eab32dfcbf.csv | data | 01eab32 | 6 | +10,740 |
+| fund_v3 | 9 | 20261126091151_0712a0472bd7.csv | data | 0712a04 | 1 | -1 |
+| stat_arb | 5 | 20261126091151_9f7e9a742805.csv | data | 9f7e9a7 | 1 | +910 |
 full series: data/backtest/vintages/<strategy>/; index: data/backtest/vintages/index.csv
 
 ## Data health
-decision-price coverage (2026-11-24): 100% of held notional benchmarked (0 contract(s) unbenchmarked); 14 contract(s) (16%) first decided after the 0900 snap, so they straddle their own overnight leg
+decision-price coverage (2026-11-26): 100% of held notional benchmarked (0 contract(s) unbenchmarked); 15 contract(s) (16%) first decided after the 0900 snap, so they straddle their own overnight leg
 scale: 1 (since 2026-09-09)
-regime: forward (merged weighted book) since 2026-08-31; 56 forward day(s), 8 legacy day(s)
-merge weights (2026-11-24): ks_branch 0.8, fund_v3 2, china_pairs 1.5, ks_ext 0.25, chem_fund 1.5, agri_event 0, stat_arb 1, fpe 0.1, ks_outright 0.5
-as-shipped pins: 64 live day(s) pinned; current series diverges from pins on chem_fund: 30 day(s), max 9,725 CNY, fund_v3: 53 day(s), max 22,683 CNY, ks_branch: 43 day(s), max 82,125 CNY, ks_ext: 35 day(s), max 42,170 CNY, stat_arb: 45 day(s), max 9,982 CNY, china_pairs: 23 day(s), max 10,910 CNY, agri_event: 12 day(s), max 7,250 CNY; standing counts -- a divergence is announced as an alert once, the first run it appears, and kept here afterwards
-inbox ks summary mtime: 2026-11-23 05:57 UTC
+regime: forward (merged weighted book) since 2026-08-31; 58 forward day(s), 8 legacy day(s)
+merge weights (2026-11-26): ks_branch 0.8, fund_v3 2, china_pairs 1.5, ks_ext 0.25, chem_fund 1.5, agri_event 0, stat_arb 1, fpe 0.1, ks_outright 0.5
+as-shipped pins: 66 live day(s) pinned; current series diverges from pins on chem_fund: 30 day(s), max 9,725 CNY, fund_v3: 62 day(s), max 22,683 CNY, ks_branch: 44 day(s), max 82,125 CNY, 1 NEW, ks_ext: 35 day(s), max 42,170 CNY, stat_arb: 45 day(s), max 9,982 CNY, china_pairs: 23 day(s), max 10,910 CNY, agri_event: 11 day(s), max 7,250 CNY, fpe: 5 day(s), max 10,467 CNY; standing counts -- a divergence is announced as an alert once, the first run it appears, and kept here afterwards
+inbox ks summary mtime: 2026-11-26 05:57 UTC
