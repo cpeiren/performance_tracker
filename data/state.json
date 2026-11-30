@@ -3002,13 +3002,13 @@
     }
   },
   "last_run": {
-    "at": "2026-11-27T09:12:48+00:00",
+    "at": "2026-11-27T09:30:05+00:00",
     "bt_pending": {
       "2026-11-27": [
         "stat_arb"
       ]
     },
-    "n_alerts": 28,
+    "n_alerts": 24,
     "reconciled_through": "2026-11-27"
   },
   "missing_live_days": [

@@ -1,8 +1,6 @@
 # Performance tracker - 2026-11-27   (reconciled through 2026-11-27)
 
 ## ALERTS
-- VINTAGE fund_v3: 1 historical row(s) restated (net -14 CNY, cause data, commit 0712a04) -- kept as vintages/fund_v3/20261127091051_0712a0472bd7.csv; the bridge keeps the as-shipped pins
-- VINTAGE stat_arb: 216 historical row(s) restated (net +31,548 CNY, cause data, commit 9f7e9a7) -- kept as vintages/stat_arb/20261127091051_9f7e9a742805.csv; the bridge keeps the as-shipped pins
 - WEIGHTS 2026-10-09: day's own merge weights not shipped yet -- carried forward from an earlier day.
 - WEIGHTS 2026-10-16: day's own merge weights not shipped yet -- carried forward from an earlier day.
 - WEIGHTS 2026-10-22: day's own merge weights not shipped yet -- carried forward from an earlier day.
@@ -12,14 +10,12 @@
 - WEIGHTS CHANGE on 2026-09-03: stat_arb: 0.0->1.0.
 - WEIGHTS CHANGE on 2026-11-02: agri_event: 1.0->0.0.
 - WEIGHTS CHANGE on 2026-11-11: fpe: None->0.1, ks_outright: None->0.5.
-- BT REVISED vs PINS: stat_arb current history differs from pinned as-shipped values on 20 new live-window day(s) (max |diff| 9328 CNY, first 2026-10-26); the bridge keeps the pins.
 - MISSING LIVE DAY 2026-08-28: trading day with a backtest row but no daily_pnl/state file; excluded from the bridge, expected pnl held in the missing-day bucket.
 - SCALE 2026-08-28: no usable run record; previous scale carried forward.
 - SCALE 2026-09-25: no usable run record; previous scale carried forward.
 - SCALE CHANGE on 2026-08-27: now 0.2.
 - SCALE CHANGE on 2026-09-01: now 0.5.
 - SCALE CHANGE on 2026-09-09: now 1.
-- BACKTEST REVISED: stat_arb -- 150 mature row(s) changed since last run (net +20111 CNY, largest 2026-07-06 -5863 -> +10052; first 2026-01-05, last 2026-08-17). Regeneration upstream; baseline re-set.
 - SLIPPAGE 2026-11-27: 3 unbenchmarked leg(s), -90 CNY exec cost without a shipped decision price.
 - RESIDUAL 2026-08-27: -17267 CNY vs trailing median |resid| 2062, offset by neither neighbour (2026-08-26 +3749, 2026-08-31 -17348) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
 - RESIDUAL 2026-08-31: -17348 CNY vs trailing median |resid| 2277, offset by neither neighbour (2026-08-27 -17267, 2026-09-01 -8190) -- attribution quality changed. (A break-out that a neighbouring day mirrors is the backtest/live day-window straddle and is not alerted.)
@@ -227,5 +223,5 @@ decision-price coverage (2026-11-27): 100% of held notional benchmarked (0 contr
 scale: 1 (since 2026-09-09)
 regime: forward (merged weighted book) since 2026-08-31; 59 forward day(s), 8 legacy day(s)
 merge weights (2026-11-27): ks_branch 0.8, fund_v3 2, china_pairs 1.5, ks_ext 0.25, chem_fund 1.5, agri_event 0, stat_arb 1, fpe 0.1, ks_outright 0.5
-as-shipped pins: 67 live day(s) pinned; current series diverges from pins on chem_fund: 30 day(s), max 9,725 CNY, fund_v3: 62 day(s), max 22,683 CNY, ks_branch: 44 day(s), max 82,125 CNY, ks_ext: 35 day(s), max 42,170 CNY, stat_arb: 65 day(s), max 9,328 CNY, 20 NEW, china_pairs: 23 day(s), max 10,910 CNY, agri_event: 11 day(s), max 7,250 CNY, fpe: 5 day(s), max 10,467 CNY; standing counts -- a divergence is announced as an alert once, the first run it appears, and kept here afterwards
+as-shipped pins: 67 live day(s) pinned; current series diverges from pins on chem_fund: 30 day(s), max 9,725 CNY, fund_v3: 62 day(s), max 22,683 CNY, ks_branch: 44 day(s), max 82,125 CNY, ks_ext: 35 day(s), max 42,170 CNY, stat_arb: 65 day(s), max 9,328 CNY, china_pairs: 23 day(s), max 10,910 CNY, agri_event: 11 day(s), max 7,250 CNY, fpe: 5 day(s), max 10,467 CNY; standing counts -- a divergence is announced as an alert once, the first run it appears, and kept here afterwards
 inbox ks summary mtime: 2026-11-27 05:57 UTC
