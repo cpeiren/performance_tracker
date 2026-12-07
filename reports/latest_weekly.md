@@ -1,82 +1,82 @@
-# Weekly performance - week of 2026-11-23   (5 trading day(s), 2026-11-23 .. 2026-11-27)
+# Weekly performance - week of 2026-11-30   (5 trading day(s), 2026-11-30 .. 2026-12-04)
 
-- NOTE: 2026-11-27 is PROVISIONAL (16:00 close mark; re-marked to settlement by the next daily run)
-- NOTE: backtest row pending on 2026-11-27: expected excludes that sleeve
+- NOTE: 2026-12-04 is PROVISIONAL (16:00 close mark; re-marked to settlement by the next daily run)
+- NOTE: backtest row pending on 2026-12-04: expected excludes that sleeve
 
 ## Summary
-- Book: live net +54,696 (gross +56,440 vs backtest expected +116,071, gap -59,631); prior week net +251,784.
-- Strategies: best ks_branch +60,964, worst china_pairs -31,162.
-- Vs backtest: furthest below ks_ext -35,049, furthest above fund_v3 +30,992.
-- Sectors: best softs +83,915, worst petchem -69,970.
-- Products: best j +70,400, SR +63,850, AP +56,560; worst jm -74,340, v -70,255, IF -46,260.
-- Live-to-date: net +898,395 over 67 days, Sharpe 3.44, max DD -330,281, drawdown now -66,063.
+- Book: live net +100,796 (gross +107,995 vs backtest expected +53,011, gap +54,984); prior week net -2,320.
+- Strategies: best ks_branch +61,964, worst fund_v3 -21,120.
+- Vs backtest: furthest below ks_outright -31,238, furthest above fund_v3 +64,622.
+- Sectors: best nonferrous +96,180, worst grains/live -20,920.
+- Products: best cu +48,650, SF +37,370, l +30,760; worst i -54,750, pp -50,230, AP -30,780.
+- Live-to-date: net +942,175 over 72 days, Sharpe 3.50, max DD -330,281, drawdown now -55,856.
 
 ## Book (CNY)
 |  | week | prior week | 4 weeks | live-to-date |
 |---|---|---|---|---|
-| live_gross | +56,440 | +258,545 | +608,675 | +953,800 |
-| expected | +116,071 | +212,777 | +686,223 | +971,757 |
-| gap | -59,631 | +45,768 | -77,548 | -17,957 |
-| exec_cost | -6,152 | +13,555 | +39,928 | +87,922 |
-| fees | +5,862 | +6,836 | +25,863 | +70,722 |
-| live_net | +54,696 | +251,784 | +587,060 | +898,395 |
+| live_gross | +107,995 | -580 | +693,075 | +1,004,775 |
+| expected | +53,011 | +134,462 | +722,267 | +1,043,159 |
+| gap | +54,984 | -135,042 | -29,192 | -38,384 |
+| exec_cost | -13,890 | -6,152 | -10,028 | +74,032 |
+| fees | +7,255 | +5,862 | +26,573 | +77,977 |
+| live_net | +100,796 | -2,320 | +670,790 | +942,175 |
 gap = live gross - expected (scale x weighted as-shipped backtest); exec_cost and fees are costs (+ = paid).
 
 ## Strategies (live attributed gross, CNY, worst week first)
 | strategy | week | week expected | week gap | prior week | 4 weeks | live-to-date | weight |
 |---|---|---|---|---|---|---|---|
-| china_pairs | -31,162 | -25,658 | -5,505 | +30,908 | +26,925 | +4,090 | 1.5 |
-| ks_ext | -15,031 | +20,018 | -35,049 | +51,450 | -855 | +93,501 | 0.25 |
-| stat_arb | -4,160 | -27,416 | +7,451 | -19,890 | +4,525 | +35,794 | 1 |
-| agri_event | +0 | +0 | +0 | +0 | -3,995 | -152,798 | 0 |
-| chem_fund | +15,915 | +46,762 | -30,848 | -12,585 | -60,465 | -30,042 | 1.5 |
-| ks_outright | +23,835 | +18,265 | +5,570 | -19,722 | +27,458 | +27,458 | 0.5 |
-| fpe | +30,957 | +21,009 | +9,948 | -48,137 | +33,934 | +33,934 | 0.1 |
-| fund_v3 | +37,810 | +6,818 | +30,992 | +203,510 | +436,470 | +693,265 | 2 |
-| ks_branch | +60,964 | +56,272 | +4,692 | +53,076 | +175,520 | +238,399 | 0.8 |
-| trading/other | -62,688 | +0 | -62,688 | +19,936 | -30,841 | +10,200 | - |
-| total | +56,440 | +116,071 | -59,631 | +258,545 | +608,675 | +953,800 | |
+| fund_v3 | -21,120 | -85,742 | +64,622 | +16,460 | +395,050 | +650,795 | 2 |
+| fpe | -7,248 | +9,222 | -16,469 | +17,843 | +13,571 | +13,571 | 0.1 |
+| chem_fund | -6,562 | -15,015 | +8,452 | +20,842 | -56,182 | -31,677 | 1.5 |
+| ks_ext | -3,110 | -15,062 | +11,953 | -2,677 | +34,595 | +102,745 | 0.25 |
+| agri_event | +0 | +0 | +0 | +0 | +0 | -152,798 | 0 |
+| ks_outright | +17,140 | +48,378 | -31,238 | +28,113 | +48,875 | +48,875 | 0.5 |
+| china_pairs | +20,872 | +19,725 | +1,148 | -27,000 | +34,702 | +29,126 | 1.5 |
+| stat_arb | +43,650 | +34,286 | +10,199 | -6,270 | +15,515 | +77,334 | 1 |
+| ks_branch | +61,964 | +57,220 | +4,744 | +21,280 | +229,108 | +260,679 | 0.8 |
+| trading/other | +2,408 | +0 | +2,408 | -69,171 | -22,160 | +6,125 | - |
+| total | +107,995 | +53,011 | +54,984 | -580 | +693,075 | +1,004,775 | |
 holdings attribution from the daily report: previous-day weighted book x scale x settlement move; `trading/other` is the rest of live gross (fills vs settlement on rebalances, lot rounding) so the column foots; its expected is 0, so its gap is its P&L.  A sleeve-day whose backtest row is pending is left out of expected and gap (as in the daily report).
 
 ## Sectors (live gross, CNY, worst week first)
 | sector | week | prior week | 4 weeks | live-to-date | best product (week) | worst product (week) |
 |---|---|---|---|---|---|---|
-| petchem | -69,970 | -18,760 | -168,495 | -18,145 | l +36,580 | v -70,255 |
-| financial | -47,880 | +42,480 | -32,760 | +9,540 | IH -1,620 | IF -46,260 |
-| ferrous | -360 | +131,680 | +200,185 | +188,885 | j +70,400 | jm -74,340 |
-| chem/build | +3,190 | -3,960 | +16,465 | +98,475 | FG +13,080 | UR -7,480 |
-| oilseeds | +17,610 | -55,040 | -16,690 | -150,220 | a +13,960 | p -14,420 |
-| nonferrous | +17,965 | +130,100 | +342,555 | +522,140 | cu +20,950 | ni -12,120 |
-| energy | +24,140 | -4,730 | +81,740 | -4,970 | fu +9,760 | lu -690 |
-| grains/live | +27,830 | +38,020 | +70,320 | +193,340 | cs +24,970 | lh -5,600 |
-| softs | +83,915 | -1,245 | +115,355 | +114,755 | SR +63,850 | sp -29,420 |
-| total | +56,440 | +258,545 | +608,675 | +953,800 | | |
+| grains/live | -20,920 | +26,310 | +69,620 | +170,900 | lh +2,560 | cs -21,490 |
+| petchem | -17,840 | -81,925 | -149,200 | -47,940 | l +30,760 | pp -50,230 |
+| energy | -16,700 | +25,180 | +22,980 | -20,630 | lu +1,830 | pg -17,120 |
+| softs | -14,190 | +89,920 | +108,920 | +106,570 | sp +26,400 | AP -30,780 |
+| financial | -3,000 | -45,720 | -2,760 | +8,700 | IF +2,460 | IH -5,460 |
+| chem/build | +12,120 | +1,940 | +31,715 | +109,345 | SA +14,720 | FG -19,060 |
+| ferrous | +23,335 | +2,330 | +193,325 | +214,910 | SF +37,370 | i -54,750 |
+| oilseeds | +49,010 | +21,870 | +54,510 | -96,950 | a +23,400 | y -14,010 |
+| nonferrous | +96,180 | -40,485 | +363,965 | +559,870 | cu +48,650 | ao -1,140 |
+| total | +107,995 | -580 | +693,075 | +1,004,775 | | |
 
 ### Sector x strategy, this week (attributed gross, CNY)
-| sector | ks_branch | fund_v3 | china_pairs | ks_ext | chem_fund | stat_arb | fpe | ks_outright | trading | neither |
-|---|---|---|---|---|---|---|---|---|---|---|
-| petchem | +1,244 | -58,030 | -14,805 | +192 | +7,440 | -15,690 | +0 | +15,838 | -6,624 | +465 |
-| financial | +0 | +0 | +0 | +3,885 | +0 | +0 | +0 | +17,280 | -69,045 | +0 |
-| ferrous | +35,776 | -24,390 | -15,802 | +0 | +0 | +7,665 | -9,517 | +270 | +5,639 | +0 |
-| chem/build | +28,784 | -19,000 | +0 | +128 | -9,180 | +5,680 | +0 | -4,330 | +1,108 | +0 |
-| oilseeds | -17,032 | +14,740 | +210 | +0 | +0 | +11,290 | +4,444 | +3,610 | +158 | +190 |
-| nonferrous | -43,256 | +88,100 | +412 | -15,251 | +0 | +3,395 | -12,806 | +972 | -3,601 | +0 |
-| energy | -1,000 | -6,480 | +0 | -2,110 | +14,445 | +10,670 | +0 | +1,625 | +6,990 | +0 |
-| grains/live | +30,776 | +5,220 | -690 | +0 | +0 | -350 | -24 | -3,480 | -3,622 | +0 |
-| softs | +25,672 | +37,650 | -488 | -1,875 | +3,210 | -26,820 | +48,861 | -7,950 | +5,655 | +0 |
+| sector | ks_branch | fund_v3 | china_pairs | ks_ext | chem_fund | stat_arb | fpe | ks_outright | trading |
+|---|---|---|---|---|---|---|---|---|---|
+| grains/live | -8,608 | -15,780 | -450 | +0 | +0 | -360 | +0 | +4,715 | -437 |
+| petchem | -10,948 | -16,830 | +1,028 | +1,740 | -23,768 | +22,700 | +0 | +14,242 | -6,004 |
+| energy | +4,808 | -12,600 | +0 | +388 | +765 | -6,280 | +0 | -1,520 | -2,260 |
+| softs | -7,324 | +7,370 | +3,862 | -3,044 | +720 | +6,610 | -30,145 | +4,140 | +3,620 |
+| financial | +0 | +0 | +0 | +8,385 | +0 | +0 | +0 | -60 | -11,325 |
+| chem/build | -9,024 | +900 | +0 | +225 | +15,720 | +7,350 | +0 | +320 | -3,371 |
+| ferrous | +4,696 | -15,250 | +14,055 | +0 | +0 | +7,075 | +21,694 | -8,625 | -310 |
+| oilseeds | +35,224 | -500 | +990 | +0 | +0 | +5,060 | -3,056 | +3,745 | +7,547 |
+| nonferrous | +53,140 | +31,570 | +1,388 | -10,804 | +0 | +1,495 | +4,260 | +182 | +14,949 |
 
 ## Products: 5 worst and 5 best this week (live gross, CNY)
 | product | week | prior week | 4 weeks | live-to-date | sector | main driver (week) |
 |---|---|---|---|---|---|---|
-| jm | -74,340 | +14,070 | -60,270 | -60,270 | ferrous | fpe (-71,754) |
-| v | -70,255 | +42,130 | -1,160 | -11,325 | petchem | fund_v3 (-25,570) |
-| IF | -46,260 | +10,680 | -68,040 | -96,840 | financial | trading (-43,380) |
-| sp | -29,420 | +11,980 | -23,100 | +12,840 | softs | fund_v3 (-22,280) |
-| rb | -21,120 | -2,030 | -6,550 | +104,420 | ferrous | china_pairs (-41,940) |
-| j | +70,400 | +12,750 | +79,150 | +85,300 | ferrous | fpe (+66,290) |
-| SR | +63,850 | +6,330 | +87,930 | +150,290 | softs | fund_v3 (+66,580) |
-| AP | +56,560 | -52,330 | +37,650 | +37,650 | softs | fpe (+55,090) |
-| hc | +37,320 | +60,480 | +127,940 | -27,560 | ferrous | china_pairs (+27,000) |
-| l | +36,580 | +5,305 | +99,785 | +105,790 | petchem | stat_arb (+28,495) |
+| i | -54,750 | +11,700 | +24,000 | +9,350 | ferrous | fund_v3 (-30,600) |
+| pp | -50,230 | -12,210 | -128,555 | -182,230 | petchem | chem_fund (-24,360) |
+| AP | -30,780 | +57,440 | +7,750 | +7,750 | softs | fpe (-30,247) |
+| cs | -21,490 | +22,770 | +79,650 | +172,480 | grains/live | fund_v3 (-11,520) |
+| FG | -19,060 | +11,000 | -6,580 | +65,820 | chem/build | ks_branch (-19,840) |
+| cu | +48,650 | +12,950 | +127,750 | +134,200 | nonferrous | ks_branch (+41,720) |
+| SF | +37,370 | -16,040 | +12,140 | +47,890 | ferrous | ks_branch (+18,936) |
+| l | +30,760 | +30,445 | +85,930 | +130,415 | petchem | stat_arb (+31,535) |
+| sn | +30,620 | -36,670 | -10,940 | +24,050 | nonferrous | ks_branch (+13,808) |
+| j | +30,150 | +70,150 | +110,950 | +115,200 | ferrous | fpe (+25,000) |
 main driver = the strategy with the largest contribution in the product's direction this week. Daily detail: reports/daily/.
 
