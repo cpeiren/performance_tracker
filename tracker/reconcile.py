@@ -10,11 +10,20 @@ Per trading day D and contract c with multiplier m_c:
     dbook_c(D)     = live_net_c(D) - ideal_c(D)
     bench_c(D)     = EOD decision price (1330 snap, fund price, else settle)
 
-    expected_D          = scale_D * sum_i w_i(D) * bt_i(D - lag_i)
+    expected_D          = bt_scale_D * sum_i w_i(D) * bt_i(D - lag_i)
                           lag_i = config.BT_ROW_LAG (1 for every 09:00->09:00
                           series, 0 for stat_arb whose ledger books on the
                           realisation date); legacy days: w = 1 on
                           ks_branch + fund_v3 only
+                          bt_scale_D = the scale of the book that EARNED the
+                          row: the last scale before D (bt_scale_for).  The
+                          row's window opens at the previous decision, so a
+                          scale change on D first earns in row D's successor
+                          -- the same reason the weights are the prior day's
+                          (config.PRIOR_DAY_WEIGHTS_FROM).  Until 2026-12-15
+                          this was scale_D: the 1.0 -> 1.6 step that day
+                          priced the 1.0 book at 1.6 and put +71k of phantom
+                          expected into a -111k residual.
     exec_cost_D         = slip_total_D + exec_unbenchmarked_D    (+ = cost)
     marking_D           = basis(D) - basis(D-1)
         basis(D) = sum_c live_net_c(D) * (settle_c(D) - bench_c(D)) * m_c
@@ -112,9 +121,24 @@ def _all_tickers(*dicts) -> set[str]:
     return out
 
 
+def bt_scale_for(day: str, scales: pd.Series) -> float:
+    """Scale of the book that earned ``day``'s backtest row.
+
+    The last numeric scale on a date before ``day`` (any scale day counts,
+    including a missing live day whose scale was carried forward -- its book
+    still stood overnight); the day's own scale when nothing precedes it.
+    """
+    s = scales.dropna()
+    before = s[s.index < day]
+    if len(before):
+        return float(before.sort_index().iloc[-1])
+    return float(scales.get(day, float("nan")))
+
+
 def bridge_day(day: str, prev_day: str | None, scale: float,
                bt_gross: float, prev_scale: float | None = None,
-               forward: bool = False, prev_forward: bool = False) -> dict | None:
+               forward: bool = False, prev_forward: bool = False,
+               bt_scale: float | None = None) -> dict | None:
     """One day's bridge terms.  Returns None when the day has no live state.
 
     ``bt_gross`` is the FULL-SIZE combined backtest gross for the day --
@@ -257,7 +281,9 @@ def bridge_day(day: str, prev_day: str | None, scale: float,
     unbench = float(ex.loc[day, "exec_unbenchmarked"]) if day in ex.index else 0.0
     exec_cost = slip_total + unbench
 
-    expected = scale * bt_gross
+    if bt_scale is None:
+        bt_scale = scale
+    expected = bt_scale * bt_gross
     resid = (live_gross - expected + exec_cost - marking - carry - creation
              - intraday_unfilled - offbook_pnl)
 
@@ -268,6 +294,7 @@ def bridge_day(day: str, prev_day: str | None, scale: float,
         "date": normalize_date(day),
         "regime": "forward" if forward else "legacy",
         "scale": scale,
+        "bt_scale": bt_scale,
         "bt_gross_fullsize": bt_gross,
         "expected": expected,
         "exec_cost": exec_cost,
@@ -416,7 +443,8 @@ def bridge_all(bt_weighted: pd.DataFrame, scales: pd.Series,
         pscale = float(scales.get(prev)) if prev is not None and prev in scales.index else None
         rec = bridge_day(day, prev, scale, bt_gross, prev_scale=pscale,
                          forward=bool(forward_flags.get(day)),
-                         prev_forward=bool(forward_flags.get(prev)) if prev else False)
+                         prev_forward=bool(forward_flags.get(prev)) if prev else False,
+                         bt_scale=bt_scale_for(day, scales))
         if rec is not None:
             rec["bt_pending"] = " ".join(incomplete.get(day, []))
             rows.append(rec)

@@ -178,3 +178,29 @@ def test_days_before_the_gate_keep_the_same_day_weight(monkeypatch):
     w = {"2026-10-30": {"agri_event": 1.0}, "2026-11-02": {"agri_event": 0.0}, "2026-11-03": {"agri_event": 0.0}}
     out, _, _ = R.weighted_bt(bt, {d: True for d in days}, w)
     assert out.at["2026-11-02", "agri_event"] == 0.0              # as reported at the time
+
+
+def test_bt_scale_is_the_scale_of_the_book_that_earned_the_row():
+    """2026-12-15: scale stepped 1.0 -> 1.6.  Row D-1 (09:00 D-1 -> 09:00 D)
+    was earned by the 1.0 book, so expected on D is priced at 1.0."""
+    scales = pd.Series({"2026-12-11": 1.0, "2026-12-14": 1.0, "2026-12-15": 1.6})
+    assert R.bt_scale_for("2026-12-15", scales) == 1.0
+    assert R.bt_scale_for("2026-12-16", scales) == 1.6
+    # first day: nothing earlier, its own scale
+    assert R.bt_scale_for("2026-12-11", scales) == 1.0
+    # a NaN scale day never defines the earning book; a carried-forward
+    # missing day (no live state, scale still recorded) does
+    scales2 = pd.Series({"2026-08-27": 0.2, "2026-08-28": float("nan"), "2026-08-31": 0.5})
+    assert R.bt_scale_for("2026-08-31", scales2) == 0.2
+    scales3 = pd.Series({"2026-08-27": 0.2, "2026-08-28": 0.3, "2026-08-31": 0.5})
+    assert R.bt_scale_for("2026-08-31", scales3) == 0.3
+
+
+def test_scale_change_day_prices_expected_at_previous_scale(fake_live):
+    bt_w = pd.DataFrame({"ks_branch": [_bt_window_row(D1, D2), _bt_window_row(D2, D3)]},
+                        index=[D2, D3])
+    scales = pd.Series({D2: 1.0, D3: 1.6})
+    recon, _, _ = R.bridge_all(bt_w, scales, {D2: True, D3: True}, {})
+    assert recon.at[D3, "scale"] == 1.6
+    assert recon.at[D3, "bt_scale"] == 1.0
+    assert recon.at[D3, "expected"] == pytest.approx(1.0 * _bt_window_row(D2, D3))

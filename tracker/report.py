@@ -82,13 +82,23 @@ def _paper_section(a, paper: dict[str, dict]) -> None:
     a("")
 
 
+def _bt_scale(live: pd.DataFrame) -> pd.Series:
+    """Per day, the scale the bridge priced the backtest row at (the book
+    that earned it -- reconcile.bt_scale_for); older frames fall back to the
+    day's own scale."""
+    for col in ("bt_scale", "scale"):
+        if col in live.columns:
+            return live[col]
+    return pd.Series(1.0, index=live.index)
+
+
 def per_strategy_daily(live: pd.DataFrame, bt_bridge: pd.DataFrame | None,
                        attribution: pd.DataFrame) -> pd.DataFrame:
     """Per-day, per-strategy expected vs live-attributed pnl, long format.
 
     Columns: day, strategy, expected, attributed, gap (= attributed -
     expected). ``expected`` is the bridge's per-strategy weighted full-size
-    row times that day's scale -- the same numbers the "Per strategy" table
+    row times the scale that earned it (bt_scale) -- the same numbers the "Per strategy" table
     sums over the whole live window, so the per-strategy gaps foot to
     ``expected - live_gross`` there. A strategy absent from either input on
     a day contributes 0 for that side, except a NaN bridge cell (its
@@ -98,7 +108,7 @@ def per_strategy_daily(live: pd.DataFrame, bt_bridge: pd.DataFrame | None,
     rows = []
     if not len(live):
         return pd.DataFrame(columns=["day", "strategy", "expected", "attributed", "gap"])
-    scale = live["scale"] if "scale" in live.columns else pd.Series(1.0, index=live.index)
+    scale = _bt_scale(live)
     for key in C.STRATEGIES:
         exp = pd.Series(0.0, index=live.index)
         if bt_bridge is not None and key in bt_bridge.columns:
@@ -309,7 +319,7 @@ def write_report(day: str, recon: pd.DataFrame, missing: list[str],
                        "settlement after the next capture")
         a(f"## Latest reconciled day ({d}, {regime} regime, {status})")
         a(f"live gross {_f(last['live_gross'])} | expected "
-          f"({last['scale']:g} x bt {_f(last['bt_gross_fullsize'])}) = "
+          f"({last.get('bt_scale', last['scale']):g} x bt {_f(last['bt_gross_fullsize'])}) = "
           f"{_f(last['expected'])} | gap {_f(last['live_gross'] - last['expected'])}")
         a(f"  exec_cost {_f(last['exec_cost'])} (slip {_f(last['slip_total'])}, "
           f"unbench {_f(last['exec_unbenchmarked'])}) | marking {_f(last['marking'])} | "
@@ -388,7 +398,7 @@ def write_report(day: str, recon: pd.DataFrame, missing: list[str],
             # column foots against the bridge's expected by construction
             aligned = bt_bridge[key].reindex(live.index).fillna(0.0)
             if aligned.abs().sum() > 0:
-                scaled = _f((aligned * live["scale"]).sum())
+                scaled = _f((aligned * _bt_scale(live)).sum())
         if len(attribution) and key in attribution.columns:
             s = attribution[key].sum()
             if is_live or s:

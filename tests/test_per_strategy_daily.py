@@ -92,3 +92,14 @@ def test_pending_bridge_cell_leaves_expected_and_gap_blank():
     assert sa.loc["2026-09-02", "gap"] == -1.0
     ks = out[out.strategy == "ks_branch"].set_index("day")
     assert ks.loc["2026-09-03", "gap"] == 0.0
+
+
+def test_expected_uses_bt_scale_on_a_scale_change_day():
+    """Same pricing as the bridge: the row is earned by the previous day's
+    book, so a scale step does not inflate the day's per-strategy expected."""
+    bridge = pd.DataFrame({"fund_v3": [10.0, 10.0, 10.0]}, index=DAYS)
+    live = pd.DataFrame({"scale": [1.0, 1.0, 1.6], "bt_scale": [1.0, 1.0, 1.0],
+                         "live_gross": [0.0, 0.0, 0.0]}, index=DAYS)
+    out = per_strategy_daily(live, bridge, pd.DataFrame())
+    f = out[out.strategy == "fund_v3"].set_index("day")
+    assert f.loc["2026-09-03", "expected"] == 10.0

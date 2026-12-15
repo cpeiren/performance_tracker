@@ -33,10 +33,10 @@ Inputs (on the box):
 
 Regimes (detected per day from the run records, never by date):
 - LEGACY (live start 2026-08-18 .. 2026-08-28): the account traded the ks +
-  fundamental per-source books unweighted; expected = scale x (ks + fund).
+  fundamental per-source books unweighted; expected = bt_scale x (ks + fund).
 - FORWARD (2026-08-31 on): the account trades ONE merged book of all
   signals, weighted upstream (Execution/weights_forward.json); expected =
-  scale x sum_i w_i x bt_i, the ideal book is the shipped forward book, and
+  bt_scale x sum_i w_i x bt_i, the ideal book is the shipped forward book, and
   per-strategy live attribution is HOLDINGS: each strategy's previous-day
   weighted book x scale x the settlement move, with the remainder (fills vs
   settlement, lot rounding) in a `trading` bucket; every day foots to live
@@ -44,8 +44,11 @@ Regimes (detected per day from the run records, never by date):
   Weights and component books are pinned per day, first write wins.
 
 The bridge (account-level, gross):
-  live_gross = scale x bt_gross - exec_cost + marking + bookdiff + intraday
+  live_gross = bt_scale x bt_gross - exec_cost + marking + bookdiff + intraday
                + residual
+  bt_scale is the scale of the book that EARNED the row (the last scale
+  before the day, reconcile.bt_scale_for), not the day's own: on a scale
+  change the row still describes yesterday's book (2026-12-15, 1.0 -> 1.6).
   live_net   = live_gross - fees + broker_residual
 Missing live days accrue into a sticky bucket and are excluded from cum sums.
 As-shipped basis: each live day's backtest inputs are PINNED (data/state.json

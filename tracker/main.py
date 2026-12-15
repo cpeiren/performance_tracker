@@ -103,7 +103,7 @@ def main(argv=None) -> int:
 
     missing_bucket = 0.0
     for d in missing:
-        s = scales.get(d)
+        s = reconcile.bt_scale_for(d, scales) if len(scales) else None
         if (s is not None and not pd.isna(s) and d in bt_weighted.index
                 and d not in incomplete):  # partial expected must not enter the bucket
             missing_bucket += float(s) * float(bt_weighted.loc[d].fillna(0.0).sum())
